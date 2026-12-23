@@ -1,0 +1,1 @@
+primes q = 1 mod 4, 17 <= q <= 1000: 78; P_q contains W6 for all but 0 of them

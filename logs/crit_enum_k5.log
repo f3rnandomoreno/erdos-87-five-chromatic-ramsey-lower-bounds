@@ -1,0 +1,6 @@
+k=5 n=5: 1 labelled complements with max degree <= 0; 1 labelled connected 5-critical graphs; 1 with 10 edges
+k=5 n=6: 76 labelled complements with max degree <= 1; 0 labelled connected 5-critical graphs
+k=5 n=7: 15796 labelled complements with max degree <= 2; 252 labelled connected 5-critical graphs; 252 with 16 edges
+k=5 n=8: 5651384 labelled complements with max degree <= 3; 11760 labelled connected 5-critical graphs; 5040 with 18 edges; 6720 with 19 edges
+  orbit of GQjRv{: 5040 labelled copies, 5040 of them found
+  orbit of GEnbv{: 6720 labelled copies, 6720 of them found

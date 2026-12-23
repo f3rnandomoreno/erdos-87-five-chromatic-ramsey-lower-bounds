@@ -1,0 +1,7 @@
+N=30 circulantes=32768 evitan_en_ambos_colores=0
+N=31 circulantes=32768 evitan_en_ambos_colores=0
+N=32 circulantes=65536 evitan_en_ambos_colores=0
+N=33 circulantes=65536 evitan_en_ambos_colores=0
+N=34 circulantes=131072 evitan_en_ambos_colores=0
+N=35 circulantes=131072 evitan_en_ambos_colores=0
+N=36 circulantes=262144 evitan_en_ambos_colores=0

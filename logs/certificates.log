@@ -1,0 +1,40 @@
+Patterns
+  K5 is complete on 5 vertices: True  [ok]
+  K2vC5 isomorphic to join(K2, C5): True  [ok]
+  H8a = K1 v (Moser spindle): True  [ok]
+  H8b = K1 v X12 with X12 edge-4-critical, 7 vertices, 12 edges: (True, 7, 12)  [ok]
+  EUZw is W6 = K1 v C5: True  [ok]
+  FQjRo is the Moser spindle: True  [ok]
+  FEnbo is X12 (H8b minus its apex): True  [ok]
+  K5: (vertices, edges, connected, chi, edge-5-critical): (5, 10, True, 5, True)  [ok]
+  K2vC5: (vertices, edges, connected, chi, edge-5-critical): (7, 16, True, 5, True)  [ok]
+  H8a: (vertices, edges, connected, chi, edge-5-critical): (8, 18, True, 5, True)  [ok]
+  H8b: (vertices, edges, connected, chi, edge-5-critical): (8, 19, True, 5, True)  [ok]
+Certificate 1: Paley graph P37 (red) and its complement (blue)
+  witness equals the Paley graph on Z_37 (quadratic residues): True  [ok]
+  x -> 2x maps P37 onto its complement (2 is a non-residue mod 37): True  [ok]
+  red contains K5 / blue contains K5: (False, False)  [ok]
+  red / blue contain K2vC5 (generic search): (False, False)  [ok]
+  red / blue contain K2vC5 (common-neighbourhood 5-cycle test): (False, False)  [ok]
+  red / blue contain K2vC5 (apex test, X = W6, every vertex): (False, False)  [ok]
+  => R(K5) >= 38 and R(K2 v C5) >= 38
+Certificate 2: circulant on Z_33, S = +-{1,3,8,10,11,12,14}
+  witness equals Cay(Z_33, S): True  [ok]
+  red / blue contain H8b (generic search): (False, False)  [ok]
+  red / blue contain H8b (apex test, every vertex): (False, False)  [ok]
+  => R(H8b) >= 34
+Certificate 3: Turan colouring of K28 (red = 4 disjoint K7, blue = K_{7,7,7,7})
+  sizes of the red components: [7, 7, 7, 7]  [ok]
+  blue graph is 4-colourable: True  [ok]
+  a connected 8-vertex graph cannot lie in a red component of 7 vertices, and a 5-chromatic
+  graph cannot lie in a 4-colourable graph  => R(H8a) >= 29 and R(H8b) >= 29
+Certificate 0 (EPD report): 25-vertex colouring avoiding K2vC5
+  (vertices, red edges): (25, 152)  [ok]
+  red / blue contain K2vC5 (generic): (False, False)  [ok]
+  red / blue contain K2vC5 (common-neighbourhood test): (False, False)  [ok]
+Controls: planted copies must be found
+  P37 with a planted red K2vC5: generic / 5-cycle / apex: (True, True, True)  [ok]
+  P37 with a planted red K5: clique search: True  [ok]
+  circulant33 with a planted red H8b: generic / apex: (True, True)  [ok]
+  K7 contains K2vC5; K6 does not; K2vC5 does not contain K5: (True, False, False)  [ok]
+ALL CERTIFICATES VERIFIED

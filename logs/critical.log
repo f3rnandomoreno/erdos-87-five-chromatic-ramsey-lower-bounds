@@ -1,0 +1,12 @@
+Lemma 1 check: every 5-critical graph found has minimum degree >= 4 (by construction).
+n=5: labelled complements with max degree <= 0: 1; connected edge-5-critical labelled graphs: 1
+n=6: labelled complements with max degree <= 1: 76; connected edge-5-critical labelled graphs: 0
+n=7: labelled complements with max degree <= 2: 15796; connected edge-5-critical labelled graphs: 252
+n=7: all 252 hits are K2 v C5 (complement = C5 + 2K1): True; expected number of labellings 7!/|Aut(K2 v C5)| = 7!/20 = 252
+CONCLUSION: the connected edge-5-critical graphs on <= 7 vertices are exactly K5 and K2 v C5.
+McKay catalogue (gencrit) files:
+  crit_5_5.g6: sha256 matches pinned value: True; 1 graphs; edge counts [10]; all connected and edge-5-critical: True
+  crit_7_5.g6: sha256 matches pinned value: True; 1 graphs; edge counts [16]; all connected and edge-5-critical: True
+  crit_8_5.g6: sha256 matches pinned value: True; 2 graphs; edge counts [18, 19]; all connected and edge-5-critical: True
+  catalogue n=5 is K5: True; catalogue n=7 is K2 v C5: True; agreement with the enumeration above (n=5: 1, n=6: 0, n=7: 1 class): True
+ALL OK

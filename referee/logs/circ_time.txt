@@ -1,0 +1,1 @@
+( nice -n 15 ./circ 'G~rLc[' 30 36 > circ_H8a.txt; nice -n 15 ./circ 'G~zTc[')  67,03s user 0,08s system 38% cpu 2:53,82 total

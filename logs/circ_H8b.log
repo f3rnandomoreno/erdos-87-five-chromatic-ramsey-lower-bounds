@@ -1,0 +1,8 @@
+N=29: 2 of 16384 circulant colourings avoid K1 v X in both colours; first S = +-1 +-4 +-5 +-6 +-7 +-9 +-13
+N=30: 32 of 32768 circulant colourings avoid K1 v X in both colours; first S = +-1 +-2 +-3 +-7 +-8 +-9 +-11 +-12
+N=31: 0 of 32768 circulant colourings avoid K1 v X in both colours
+N=32: 16 of 65536 circulant colourings avoid K1 v X in both colours; first S = +-3 +-4 +-5 +-7 +-8 +-9 +-11 +-12 +-13
+N=33: 10 of 65536 circulant colourings avoid K1 v X in both colours; first S = +-1 +-3 +-8 +-10 +-11 +-12 +-14
+N=34: 0 of 131072 circulant colourings avoid K1 v X in both colours
+N=35: 0 of 131072 circulant colourings avoid K1 v X in both colours
+N=36: 0 of 262144 circulant colourings avoid K1 v X in both colours

@@ -1,0 +1,6 @@
+k=4 n=4: 1 labelled complements with max degree <= 0; 1 labelled connected 4-critical graphs; 1 with 6 edges
+k=4 n=5: 26 labelled complements with max degree <= 1; 0 labelled connected 4-critical graphs
+k=4 n=6: 1858 labelled complements with max degree <= 2; 72 labelled connected 4-critical graphs; 72 with 10 edges
+k=4 n=7: 236926 labelled complements with max degree <= 3; 1470 labelled connected 4-critical graphs; 630 with 11 edges; 840 with 12 edges
+  orbit of FQjRo: 630 labelled copies, 630 of them found
+  orbit of FEnbo: 840 labelled copies, 840 of them found

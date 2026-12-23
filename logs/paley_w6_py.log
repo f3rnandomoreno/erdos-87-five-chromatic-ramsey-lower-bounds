@@ -1,0 +1,35 @@
+q=5=p^1, GF(5)[x]/(x + 2): W6 NOT contained
+q=9=p^2, GF(3)[x]/(x^2 + x + 2): W6 NOT contained
+q=13=p^1, GF(13)[x]/(x + 2): W6 NOT contained
+q=25=p^2, GF(5)[x]/(x^2 + x + 2): W6 contained
+q=49=p^2, GF(7)[x]/(x^2 + x + 3): W6 contained
+q=81=p^4, GF(3)[x]/(x^4 + x + 2): W6 contained
+q=121=p^2, GF(11)[x]/(x^2 + x + 7): W6 contained
+q=125=p^3, GF(5)[x]/(x^3 + 3x + 2): W6 contained
+q=169=p^2, GF(13)[x]/(x^2 + x + 2): W6 contained
+q=289=p^2, GF(17)[x]/(x^2 + x + 3): W6 contained
+q=361=p^2, GF(19)[x]/(x^2 + x + 2): W6 contained
+q=529=p^2, GF(23)[x]/(x^2 + x + 7): W6 contained
+q=625=p^4, GF(5)[x]/(x^4 + x^2 + 2x + 2): W6 contained
+q=729=p^6, GF(3)[x]/(x^6 + x + 2): W6 contained
+q=841=p^2, GF(29)[x]/(x^2 + x + 3): W6 contained
+q=961=p^2, GF(31)[x]/(x^2 + x + 12): W6 contained
+q=1369=p^2, GF(37)[x]/(x^2 + x + 5): W6 contained
+q=1681=p^2, GF(41)[x]/(x^2 + x + 12): W6 contained
+q=1849=p^2, GF(43)[x]/(x^2 + x + 3): W6 contained
+q=2197=p^3, GF(13)[x]/(x^3 + x + 6): W6 contained
+q=2209=p^2, GF(47)[x]/(x^2 + x + 13): W6 contained
+q=2401=p^4, GF(7)[x]/(x^4 + x^2 + 3x + 5): W6 contained
+q=2809=p^2, GF(53)[x]/(x^2 + x + 5): W6 contained
+q=3125=p^5, GF(5)[x]/(x^5 + 4x + 2): W6 contained
+q=3481=p^2, GF(59)[x]/(x^2 + x + 2): W6 contained
+q=3721=p^2, GF(61)[x]/(x^2 + x + 2): W6 contained
+q=4489=p^2, GF(67)[x]/(x^2 + x + 12): W6 contained
+q=4913=p^3, GF(17)[x]/(x^3 + x + 3): W6 contained
+q=5041=p^2, GF(71)[x]/(x^2 + x + 11): W6 contained
+q=5329=p^2, GF(73)[x]/(x^2 + x + 11): W6 contained
+q=6241=p^2, GF(79)[x]/(x^2 + x + 3): W6 contained
+prime powers q = 1 mod 4 with 5 <= q <= 6400: 438; W6-free Paley graphs: [5, 9, 13]
+threshold n^2 2^(2n-2) for n = 5: 6400
+generic search, primes q = 1 mod 4 up to 61: W6-free = [5, 13]
+q=78125=p^7: GF(q) = GF(5)[x]/(x^7 + 3x + 2), x primitive; W6 contained, 5-cycle in N(0) (base-5 codes): (1, 9, 8, 4, 36)

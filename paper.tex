@@ -1,0 +1,344 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\join}{\vee}
+
+\title{Ramsey lower bounds for small $5$-chromatic graphs,\\
+and $R(G)\ge 29$ for every graph with $\chi(G)=5$}
+\author{Fernando Moreno Ruiz}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s asked how small the diagonal Ramsey number $R(G)$ can be among graphs
+with chromatic number $k$, compared with $R(k)=R(K_k)$ (Erd\H{o}s Problem~\#87).
+For $k=5$ we prove three explicit lower bounds. First, the Paley graph on
+$37$ vertices shows $R(K_2\join C_5)\ge 38$, where $K_2\join C_5=K_7-C_5$; the
+working report had $26$, and a theorem of Lin, Li and Shen gives $27$ via the
+Paley graph on $13$ vertices. Second, a circulant on $33$ vertices shows
+$R(K_1\join X_{12})\ge 34$, where $X_{12}$ is the $4$-critical graph with $7$
+vertices and $12$ edges. Third, combining the Chv\'atal--Harary reduction to
+edge-critical graphs with an exhaustive enumeration of the $5$-critical graphs on
+at most $8$ vertices, we get $R(G)\ge 29$ for every graph $G$ with $\chi(G)=5$;
+the data of the Erd\H{o}s Problem a Day report already gave $26$. We also show
+$R(H)\ge f(5)\ge\min(R(H),33)$ for $H=K_1\join(\text{Moser spindle})$, so going to
+$30$ requires a $2$-colouring of $K_{29}$ with no monochromatic $H$; no circulant
+on $29$ to $36$ vertices gives one. These are lower bounds for
+specific graphs and for the minimum at $k=5$. They say nothing about the
+asymptotic question.
+\end{abstract}
+
+\section{The question}
+
+For a graph $G$, $R(G)$ is the least $N$ such that every red/blue colouring of
+the edges of $K_N$ contains a monochromatic copy of $G$, as a subgraph that need
+not be induced. We write $R(k)=R(K_k)$ and
+\[
+f(k)=\min\{R(G):\chi(G)=k\}\ \le\ R(k).
+\]
+Erd\H{o}s Problem~\#87, in the form of the Formal Conjectures
+project~\cite{FC}, asks whether $R(G)>(1-\varepsilon)^kR(k)$ for every $G$ with
+$\chi(G)=k$ once $k$ is large, and whether even $R(G)>c\,R(k)$ for some $c>0$.
+Erd\H{o}s originally conjectured $f(k)=R(k)$. Faudree and McKay~\cite{FM}
+refuted this with $R(W_6)=17<18=R(4)$, where $W_6=K_1\join C_5$ and $\chi(W_6)=4$.
+The working report of Erd\H{o}s Problem a Day~\cite{EPD} proved two things: a
+general lower bound $R(G)>\lceil 2^{(k-1)/2-1/k}\rceil-1$, which for $k=5$ only
+gives $R(G)\ge 4$, and $R(K_2\join C_5)\ge 26$. It also reduced any bound
+$f(k)\ge T$ to finitely many critical graphs (Lemma~\ref{lem:red} below). With
+$T=26$ that reduction, the critical graphs on at most $7$ vertices and these two
+bounds already give $f(5)\ge 26$. Our improvement is from $26$ to $29$. Here
+$43\le R(5)\le 46$ \cite{Exoo,AM}.
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}
+\item[(a)] $R(K_2\join C_5)\ge 38$.
+\item[(b)] $R(K_1\join X_{12})\ge 34$, where $X_{12}$ is the unique edge-$4$-critical
+graph on $7$ vertices and $12$ edges (Section~\ref{sec:crit}).
+\item[(c)] $f(5)\ge 29$: every graph with chromatic number $5$ has $R(G)\ge 29$.
+\item[(d)] $R(H_{8a})\ge f(5)\ge \min(R(H_{8a}),33)$, where $H_{8a}=K_1\join M$ and
+$M$ is the Moser spindle. In particular $f(5)=R(H_{8a})$ if $R(H_{8a})\le 33$.
+\end{enumerate}
+\end{theorem}
+
+\section{Two lemmas}
+
+A graph is \emph{(edge-)$k$-critical} if $\chi(H)=k$ and $\chi(H-e)<k$ for every
+edge $e$.
+
+\begin{lemma}\label{lem:deg}
+A $k$-critical graph without isolated vertices is connected and has minimum
+degree at least $k-1$. Every graph $G$ with $\chi(G)=k$ contains a connected
+$k$-critical subgraph.
+\end{lemma}
+
+\begin{proof}
+Let $H$ be $k$-critical without isolated vertices. Then every subgraph of $H$
+that misses at least one edge has chromatic number below $k$. If $H$ were
+disconnected, a component with chromatic number $k$ would be such a subgraph.
+If $\deg v\le k-2$, a $(k-1)$-colouring of $H-v$ would extend to $v$. For the
+second statement, take an inclusion-minimal subgraph of $G$ with chromatic number
+$k$ and delete its isolated vertices.
+\end{proof}
+
+\begin{lemma}[reduction; Theorem~2 of~\cite{EPD}]\label{lem:red}
+Let $k,T\ge 2$ and $s=\lceil (T-1)/(k-1)\rceil$. If $R(H)\ge T$ for every
+connected $k$-critical graph $H$ with at most $s$ vertices, then $R(G)\ge T$ for
+every $G$ with $\chi(G)=k$.
+\end{lemma}
+
+\begin{proof}
+Let $H\subseteq G$ be a connected $k$-critical subgraph (Lemma~\ref{lem:deg}).
+Since $R(G)\ge R(H)$, we may assume $|V(H)|>s$. Split the vertices of $K_{T-1}$
+into $k-1$ classes of size at most $s$. Colour edges inside a class red and edges
+between classes blue. A red component has at most $s<|V(H)|$ vertices, so it
+contains no copy of the connected graph $H$. The blue graph is
+$(k-1)$-colourable, so it contains no copy of $H$. Hence $R(H)\ge T$.
+\end{proof}
+
+This colouring is the classical one behind the bound
+$R(G,H)\ge(\chi(G)-1)(c(H)-1)+1$ of Chv\'atal and Harary~\cite{ChH}, where $c(H)$
+is the order of the largest component of $H$ (\cite[\S5.18(a)]{DS1}); the lemma is
+that bound applied with $G=H$ a connected critical subgraph.
+
+For $k=5$ and $T=29$ we have $s=\lceil 28/4\rceil=7$; for $T=30$, $s=8$.
+
+\section{The $5$-critical graphs on at most $8$ vertices}\label{sec:crit}
+
+\begin{proposition}\label{prop:crit}
+The connected $5$-critical graphs on at most $8$ vertices are exactly $K_5$,
+$K_2\join C_5$, $H_{8a}=K_1\join M$, where $M$ is the Moser spindle ($7$ vertices,
+$11$ edges), and $H_{8b}=K_1\join X_{12}$. The connected $4$-critical graphs on $7$
+vertices are exactly $M$ and $X_{12}$.
+\end{proposition}
+
+\begin{proof}[Proof and computation]
+By Lemma~\ref{lem:deg}, a $5$-critical graph $G$ on $n\le 7$ vertices has
+minimum degree at least $4$, so its complement has maximum degree at most
+$n-5$. The program \texttt{code/critical.py} enumerates every labelled graph $F$
+on $n=5,6,7$ vertices with maximum degree at most $n-5$: there are $1$, $76$ and
+$15\,796$ of them. For each it tests whether the complement of $F$ is connected
+and $5$-critical, using exact backtracking colourings. It finds one labelled
+graph for $n=5$ ($K_5$), none for $n=6$, and $252=7!/|\mathrm{Aut}(K_2\join C_5)|$
+for $n=7$. For each of the $252$, $F$ is a $5$-cycle plus two isolated vertices,
+so the graph is $K_2\join C_5$. This agrees with Gallai's theorem that every
+$k$-critical graph on at most $2k-2$ vertices is the join of two smaller
+critical graphs~\cite{Gallai}. Consistently with that theorem, every graph found
+here is a join: $K_5=K_1\join K_4$, $K_2\join C_5$, $K_1\join M$ and
+$K_1\join X_{12}$.
+
+For $n\le 8$ the C program \texttt{code/crit\_enum.c} repeats the enumeration
+in the same way: $1$, $76$, $15\,796$ and $5\,651\,384$ labelled complements for
+$n=5,\dots,8$, giving $1$, $0$, $252$ and $11\,760$ labelled connected
+$5$-critical graphs. For $n=8$ it builds the $S_8$-orbits of the labelled copies
+of \texttt{GQjRv\{} and \texttt{GEnbv\{} ($5040$ and $6720$ copies, $18$ and $19$
+edges) and checks that the $11\,760$ graphs found are exactly these copies.
+Removing the vertex of degree $7$ leaves the Moser spindle in the first case (we
+check the isomorphism) and a $4$-critical graph $X_{12}$ with $12$ edges in the
+second. With $k=4$ the same program finds $K_4$, nothing on $5$ vertices, the
+$72$ copies of $W_6$, and on $7$ vertices exactly the $630$ copies of $M$ and the
+$840$ of $X_{12}$. As a cross-check, \texttt{critical.py} verifies McKay's
+files of edge-critical graphs, generated by Lalonde's
+\texttt{gencrit}~\cite{McK}: their SHA-256 hashes match those pinned
+in~\cite{EPD}, every listed graph is connected and $5$-critical, and the lists
+for $n=5,7,8$ agree with ours (the two graphs of the $n=8$ list are the codes
+above). The referee's enumeration (Section~\ref{sec:how}) agrees too.
+\end{proof}
+
+\section{The certificates}
+
+All checks are made by \texttt{code/certificates.py}, using only the Python
+standard library. Containment always means containment as a subgraph that need
+not be induced. Each certificate is tested by a generic backtracking search for an
+injective edge-preserving map, and by a second, structurally different test:
+\begin{itemize}
+\item \emph{common-neighbourhood test:} $G\supseteq K_2\join C_5$ if and only if
+some edge $uv$ of $G$ has a $5$-cycle inside $N(u)\cap N(v)$;
+\item \emph{apex test:} $G\supseteq K_1\join X$ if and only if some vertex $v$
+has $X\subseteq G[N(v)]$.
+\end{itemize}
+
+\paragraph{(a) The Paley graph $P_{37}$.} Its vertex set is $\mathbb Z_{37}$, and
+$ij$ is an edge when $i-j$ is a nonzero square mod $37$. Colour the edges of
+$P_{37}$ red and the rest blue. Since $2$ is a non-residue mod $37$, the map
+$x\mapsto 2x$ is an isomorphism from $P_{37}$ to its complement, and the program
+checks this. Neither colour contains $K_2\join C_5$: all three tests agree.
+This can also be checked by hand. The maps $x\mapsto ax+b$ with $a$ a nonzero
+square are automorphisms of $P_{37}$, and they act transitively on its edges
+because $-1$ is a square mod $37$; so it suffices to look at the edge $01$. Its
+common neighbourhood is $\{4,10,11,12,26,27,28,34\}$, which induces the ten
+edges $4\text{--}11$, $4\text{--}34$, $10\text{--}11$, $10\text{--}26$,
+$11\text{--}12$, $11\text{--}27$, $12\text{--}28$, $26\text{--}27$,
+$27\text{--}28$, $27\text{--}34$. This graph is bipartite, with parts
+$\{4,10,12,27\}$ and $\{11,26,28,34\}$, so it has no $5$-cycle; the blue
+colour is isomorphic to the red one.
+Neither colour contains $K_5$, and $P_{37}$ has clique number $4$. Hence
+$R(K_2\join C_5)\ge 38$ and, incidentally, $R(5)\ge 38$; the known bound is
+$R(5)\ge 43$~\cite{Exoo}.
+
+\paragraph{(b) A circulant on $\mathbb Z_{33}$.} Colour $ij$ red when $i-j\in
+S=\pm\{1,3,8,10,11,12,14\}$ and blue otherwise. Neither colour contains
+$H_{8b}=K_1\join X_{12}$, by the generic test and by the apex test at every
+vertex. Hence $R(H_{8b})\ge 34$.
+
+\paragraph{(c) $f(5)\ge 29$.} By Lemma~\ref{lem:red} with $T=29$ and $s=7$, and by
+Proposition~\ref{prop:crit}, it suffices that $R(K_5)\ge 29$ and
+$R(K_2\join C_5)\ge 29$. Both follow from (a): the colouring of $K_{37}$
+restricts to $K_{28}$.
+
+\paragraph{(d)} The upper bound is trivial. For $T\le 33$ we have $s\le 8$, and by
+Proposition~\ref{prop:crit} and (a), (b) every connected $5$-critical graph on at
+most $8$ vertices other than $H_{8a}$ has $R\ge 34$. Lemma~\ref{lem:red} with
+$T=\min(R(H_{8a}),33)$ gives the lower bound.
+
+\paragraph{Controls.} The program also plants a red $K_2\join C_5$ and a red $K_5$
+in $P_{37}$, and a red $H_{8b}$ in the circulant. Every test then detects the
+planted copy. It also re-checks the $25$-vertex colouring of~\cite{EPD}, which
+gives $R(K_2\join C_5)\ge 26$.
+
+\section{What blocks $f(5)\ge 30$}
+
+By Theorem~\ref{thm:main}(d), $f(5)\ge 30$ if and only if $R(H_{8a})\ge 30$,
+that is, if some $2$-colouring of $K_{29}$ has no monochromatic $K_1\join M$. The
+colouring in the proof of Lemma~\ref{lem:red} (four red $K_7$'s, blue between
+them) gives only $R(H_{8a})\ge 29$.
+
+We searched all circulant colourings with \texttt{code/circ\_apex.c}. This
+program uses the apex test at vertex $0$, which is valid because circulants are
+vertex-transitive. Among the $2^{\lfloor N/2\rfloor}$ circulant colourings of
+$K_N$, the numbers avoiding the pattern in both colours are:
+
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+$N$ & 25 & 26 & 27 & 28 & 29 & 30 & 31 & 32 & 33 & 34 & 35 & 36\\
+\midrule
+$K_2\join C_5$ & 40 & 40 & 132 & 54 & 30 & 24 & 0 & 0 & 10 & 0 & 0 & 2\\
+$H_{8a}=K_1\join M$ & & 0 & 0 & 272 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\
+$H_{8b}=K_1\join X_{12}$ & & & & & 2 & 32 & 0 & 16 & 10 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $K_2\join C_5$ there are also $2$ at $N=37$, the Paley graph and its
+complement, and $0$ for $38\le N\le 40$. The table is evidence only. It shows that no circulant colouring certifies
+$R(H_{8a})\ge 30$, not that $R(H_{8a})=29$. If in fact $R(H_{8a})=29$, then
+$f(5)=29<43\le R(5)$. That would be a $5$-chromatic analogue of the
+Faudree--McKay example, but proving it would need the upper bound
+$R(H_{8a})\le 29$, which we do not have.
+
+\section{Prior work}
+
+Radziszowski's dynamic survey~\cite{DS1}, revision~18 of 24 April 2026, defines
+the generalised wheels $W_{k,n}=K_k+C_n$, so $K_2\join C_5=W_{2,5}$. It lists
+results on cycles and trees versus generalised wheels, but no value or bound for
+the diagonal number $R(W_{2,5})$ or $R(K_7-C_5)$. It records $R(K_5-e)=22$ and
+the counterexample $R(W_6)=17$. Since $K_5-e\subseteq K_2\join C_5$, this gives
+$R(K_2\join C_5)\ge 22$; the report~\cite{EPD} improved it to $26$. Lidick\'y,
+McKinley, Pfender and Van Overberghe~\cite{LMPV} study books and wheels but not
+$W_{2,5}$. Searches of arXiv and the web found no diagonal Ramsey bound for these
+graphs or for $f(5)$. That is a failed search, not a proof of novelty.
+
+\paragraph{Lin--Li--Shen.} The survey~\cite[\S5.16(g)]{DS1} cites lower bounds
+from Paley graphs by Lin, Li and Shen~\cite{LLS}. According to the abstract (we
+have not seen the full text), they prove: if $q\equiv 1\pmod 4$ is a prime power
+and the Paley graph $P_q$ contains no copy of a graph $G$ with $\delta(G)\ge 1$
+(as a subgraph, which is what a colouring needs),
+then $R(K_1+G)\ge 2q+1$. Since $K_2\join C_5=K_1+W_6$, this applies with $G=W_6$,
+and $P_q\supseteq W_6$ if and only if the neighbourhood of $0$ contains a
+$5$-cycle. The program \texttt{code/paley\_w6.py} builds $GF(q)$ from a primitive
+polynomial for each of the $438$ prime powers $q\equiv 1\pmod 4$ with $q\le
+6400$, and finds that only $P_5$, $P_9$ and $P_{13}$ are $W_6$-free; it also
+checks $q=5^7$. For $q>6400=5^2 2^{2\cdot 5-2}$, $P_q$ is $5$-existentially
+closed~\cite{BT} (as stated in~\cite{CS}; we have not seen~\cite{BT}), so it
+contains every graph on $6$ vertices. Independently of that constant,
+\texttt{code/paley\_w6.c} finds a $5$-cycle among the residues for each of the
+$6904$ primes $q\equiv1\pmod 4$ with $17\le q\le 150\,000$. Hence that theorem
+gives at most $R(K_2\join C_5)\ge 27$, via $P_{13}$, and our $38$ improves it.
+The survey~\cite[\S3.1(f)]{DS1} also records that Wang and Li~\cite{WaLi}
+generalize the Paley bound for $K_k-e$ (if $P_p$ contains no $K_k-e$, then
+$R(K_{k+1}-e)\ge 2p+1$) to $K_k-F$ for some small graphs $F$. We have not seen
+that paper. If its statement has this form with $F=C_5$, the condition is again
+that $P_p$ contains no $K_6-C_5=K_1\join C_5=W_6$, so the analysis above
+applies and it also gives at most $27$. If
+the full text contains other constructions for this graph, we have not seen
+them.
+
+\paragraph{Reproducing.} \texttt{run\_checks.sh} runs the Python programs
+(standard library only). If a C compiler is present, it also runs
+\texttt{crit\_enum.c}, the Paley scan up to $1000$ (up to $150\,000$ with
+\texttt{FULL=1}), the circulant search behind the table and the referee's
+enumeration. It then compares every output with \texttt{logs/}.
+
+\section{How this was produced}\label{sec:how}
+
+This work was produced with AI agents. The coordinating agent was Claude
+Opus~5.5, by Anthropic, running in Claude Code, which delegated tasks to
+Claude subagents.
+\begin{itemize}
+\item One agent explored the problem. It found the Paley and circulant
+certificates and the circulant tables with its own search programs.
+\item A second agent wrote the programs in \texttt{code/} independently of
+those searches: the generic subgraph test, the two structural tests, the
+enumeration of small critical graphs and the circulant search. It re-derived
+the results and wrote this note.
+\item A third agent refereed it. Before reading our code it wrote its own
+programs (in \texttt{referee/}) and with them verified (a), (b) and (c); it
+enumerated the $5$-critical graphs on at most $8$ vertices, with the control
+$k=4$; it recomputed the circulant table with a generic subgraph test; it checked
+the reduction against~\cite{EPD} and~\cite{DS1}; and it pointed out the
+Chv\'atal--Harary bound and the paper~\cite{LLS}. It also found that none of
+McKay's $328$ known $(5,5)$-colourings of $K_{42}$ avoids $K_2\join C_5$.
+After the report the second agent added Theorem~\ref{thm:main}(d),
+\texttt{crit\_enum.c} and the Paley check.
+\end{itemize}
+Fernando Moreno Ruiz decided to publish this note and has not checked any of it
+by hand. The programs and their expected output accompany the note.
+
+{\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{AM} V.~Angeltveit and B.~D.~McKay, $R(5,5)\le 46$, \emph{J. Graph Theory}
+112 (2026), 198--208.
+\bibitem{BT} B.~Bollob\'as and A.~Thomason, Graphs which contain all small graphs,
+\emph{European J. Combin.} 2 (1981), 13--15.
+\bibitem{CS} P.~J.~Cameron and D.~Stark, A prolific construction of strongly
+regular graphs with the $n$-e.c.\ property, \emph{Electron. J. Combin.} 9 (2002),
+\#R31.
+\bibitem{ChH} V.~Chv\'atal and F.~Harary, Generalized Ramsey theory for graphs,
+III. Small off-diagonal numbers, \emph{Pacific J. Math.} 41 (1972), 335--345.
+\bibitem{DS1} S.~P.~Radziszowski, Small Ramsey numbers, \emph{Electron. J.
+Combin.}, Dynamic Survey DS1, revision~18 (2026).
+\bibitem{EPD} Erd\H{o}s Problem a Day, \emph{Erd\H{o}s Problem \#87: working
+report} (2026), \url{https://erdosproblemaday.com/report/87}.
+\bibitem{Exoo} G.~Exoo, A lower bound for $R(5,5)$, \emph{J. Graph Theory} 13
+(1989), 97--98.
+\bibitem{FC} Google DeepMind, Formal Conjectures,
+\texttt{FormalConjectures/ErdosProblems/87.lean}.
+\bibitem{FM} R.~Faudree and B.~D.~McKay, A conjecture of Erd\H{o}s and the Ramsey
+number $r(W_6)$, \emph{J. Combin. Math. Combin. Comput.} 13 (1993), 23--31.
+\bibitem{Gallai} T.~Gallai, Kritische Graphen II, \emph{Magyar Tud. Akad. Mat.
+Kutat\'o Int. K\"ozl.} 8 (1963), 373--395.
+\bibitem{LMPV} B.~Lidick\'y, G.~McKinley, F.~Pfender and S.~Van Overberghe, Small
+Ramsey numbers for books, wheels, and generalizations, arXiv:2407.07285.
+\bibitem{WaLi} Y.~Wang and Y.~Li, Lower bounds for Ramsey numbers of $K_n$ with a
+small subgraph removed, \emph{Discrete Appl. Math.} 160 (2012) 2063--2068,
+doi:10.1016/j.dam.2012.04.009. (Not consulted.)
+\bibitem{LLS} Q.~Lin, Y.~Li and J.~Shen, Lower bounds for $r_2(K_1+G)$ and
+$r_3(K_1+G)$ from Paley graph and generalization, \emph{European J. Combin.} 40
+(2014), 65--72.
+\bibitem{McK} B.~D.~McKay, Edge-critical graphs (data files generated by
+O.~Lalonde's \texttt{gencrit}), \url{https://users.cecs.anu.edu.au/~bdm/data/graphs.html}.
+\end{thebibliography}}
+
+\end{document}
